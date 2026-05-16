@@ -1,4 +1,4 @@
-// Mock data store for curriculos
+// Mock data curriculos
 export interface Experiencia {
   empresa: string;
   cargo: string;
