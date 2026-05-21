@@ -3,27 +3,27 @@ import Footer from "@/app/componentes/footer";
 
 export default function ContatoPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-50 via-white to-blue-50">
       
       <Header />
 
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20">
         
-        <div className="mb-12 border-l-4 border-gray-400 pl-4">
-          <h1 className="text-3xl font-bold text-gray-900">
+        <div className="mb-12 border-l-4 border-blue-600 pl-4">
+          <h1 className="text-4xl font-bold text-blue-900">
             Estabeleça Conexão
           </h1>
-          <p className="mt-2 text-gray-600">
-            Reclamações do nosso site? Duvidas de quem somos? Mande seu feedback pra gente.
+          <p className="mt-2 text-blue-700 text-lg">
+            Dúvidas sobre nossa plataforma? Mande seu feedback, sugestões ou contato para gente!
           </p>
         </div>
 
-        <form className="space-y-8 bg-gray-50 p-8 rounded-2xl shadow-sm border border-gray-100">
+        <form className="space-y-8 bg-white p-8 rounded-2xl shadow-lg border border-blue-200">
           
           <div className="grid grid-cols-1 gap-y-6 gap-x-8 sm:grid-cols-2">
             
             <div>
-              <label htmlFor="nome" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="nome" className="block text-sm font-semibold text-blue-900 mb-2">
                 Nome Completo
               </label>
               <input
@@ -31,12 +31,12 @@ export default function ContatoPage() {
                 name="nome"
                 id="nome"
                 placeholder="Seu nome"
-                className="block w-full rounded-lg border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400/50 transition bg-white border"
+                className="block w-full rounded-lg border-blue-300 py-3 px-4 text-blue-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition bg-blue-50 border"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+              <label htmlFor="email" className="block text-sm font-semibold text-blue-900 mb-2">
                 Email
               </label>
               <input
@@ -44,13 +44,13 @@ export default function ContatoPage() {
                 name="email"
                 id="email"
                 placeholder="exemplo@email.com"
-                className="block w-full rounded-lg border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400/50 invalid:border-red-500 transition bg-white border"
+                className="block w-full rounded-lg border-blue-300 py-3 px-4 text-blue-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50 invalid:border-red-500 transition bg-blue-50 border"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="mensagem" className="block text-sm font-semibold text-gray-700 mb-2">
+            <label htmlFor="mensagem" className="block text-sm font-semibold text-blue-900 mb-2">
               Mensagem
             </label>
             <textarea
@@ -58,14 +58,14 @@ export default function ContatoPage() {
               name="mensagem"
               rows={5}
               placeholder="Escreva sua mensagem..."
-              className="block w-full rounded-lg border-gray-300 py-3 px-4 text-gray-900 shadow-sm focus:border-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-400/50 transition bg-white border resize-y"
+              className="block w-full rounded-lg border-blue-300 py-3 px-4 text-blue-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400/50 transition bg-blue-50 border resize-y"
             ></textarea>
           </div>
 
-          <div className="pt-4 border-t border-gray-200">
+          <div className="pt-4 border-t border-blue-200">
             <button
               type="submit"
-              className="w-full sm:w-auto py-4 px-10 rounded-xl text-white bg-black hover:bg-gray-800 transition active:scale-[0.98]"
+              className="w-full sm:w-auto py-4 px-10 rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition active:scale-[0.98] font-semibold shadow-md hover:shadow-lg"
             >
               Enviar
             </button>

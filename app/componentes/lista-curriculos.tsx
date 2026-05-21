@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { buscarCurriculos, deletarCurriculo, Curriculo } from "@/app/lib/curricuros-store";
 import { FiSearch, FiTrash2, FiEye } from "react-icons/fi";
 import { toast } from "sonner";
@@ -32,36 +32,32 @@ export function ListaCurriculos({ refreshTrigger }: { refreshTrigger?: number })
   return (
     <div className="space-y-6">
       {/* Barra de Busca */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900">
+      <div className="rounded-lg border border-blue-300 bg-white p-6 shadow-md">
+        <h2 className="mb-4 text-2xl font-bold text-blue-900">
           Buscar Currículos
         </h2>
 
         <div className="relative">
-          <FiSearch className="absolute left-4 top-3.5 text-gray-400" size={20} />
+          <FiSearch className="absolute left-4 top-3.5 text-blue-400" size={20} />
           <input
             type="text"
-            placeholder="Buscar por nome ou cargo..."
+            placeholder="Buscar por nome..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 py-3 pl-12 pr-4 focus:border-blue-500 focus:outline-none"
+            className="w-full rounded-lg border border-blue-300 py-3 pl-12 pr-4 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
           />
         </div>
-
-        <p className="mt-3 text-sm text-gray-600">
-          {curriculos.length} {curriculos.length === 1 ? "currículo encontrado" : "currículos encontrados"}
-        </p>
       </div>
 
       {/* Lista de Currículos */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
+      <div className="rounded-lg border border-blue-300 bg-white p-6 shadow-md">
         {isLoading ? (
           <div className="flex justify-center py-12">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600"></div>
           </div>
         ) : curriculos.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-gray-500">
+            <p className="text-blue-600">
               {searchTerm
                 ? "Nenhum currículo encontrado com esses critérios."
                 : "Nenhum currículo cadastrado ainda."}
@@ -72,39 +68,28 @@ export function ListaCurriculos({ refreshTrigger }: { refreshTrigger?: number })
             {curriculos.map((curriculo) => (
               <div
                 key={curriculo.id}
-                className="flex items-center gap-4 rounded-lg border border-gray-100 bg-gray-50 p-4 transition hover:border-gray-300 hover:shadow-md"
+                className="flex items-center gap-4 rounded-lg border border-blue-200 bg-blue-50 p-4 transition hover:border-blue-400 hover:shadow-md hover:bg-blue-100"
               >
-                {/* Avatar */}
-                <img
-                  src={curriculo.fotoPerfil}
-                  alt={curriculo.nome}
-                  className="h-16 w-16 rounded-full border-2 border-blue-200 object-cover"
-                />
-
-                {/* Informações */}
                 <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900">
+                  <h3 className="text-lg font-semibold text-blue-900">
                     {curriculo.nome}
                   </h3>
-                  <p className="text-sm text-gray-600">
-                    {curriculo.cargoDesejado}
-                  </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <a
                       href={`mailto:${curriculo.email}`}
-                      className="text-sm text-blue-600 hover:underline"
+                      className="text-sm text-blue-600 hover:underline font-medium"
                     >
                       {curriculo.email}
                     </a>
-                    <span className="text-sm text-gray-400">•</span>
+                    <span className="text-sm text-blue-300">•</span>
                     <a
                       href={`tel:${curriculo.telefone}`}
-                      className="text-sm text-blue-600 hover:underline"
+                      className="text-sm text-blue-600 hover:underline font-medium"
                     >
                       {curriculo.telefone}
                     </a>
                   </div>
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-blue-600">
                     Cadastrado em: {curriculo.dataCadastro}
                   </p>
                 </div>
@@ -134,36 +119,6 @@ export function ListaCurriculos({ refreshTrigger }: { refreshTrigger?: number })
         )}
       </div>
 
-      {/* Estatísticas */}
-      {curriculos.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-4">
-          <div className="rounded-lg bg-blue-50 p-4">
-            <p className="text-sm text-gray-600">Total de Currículos</p>
-            <p className="text-3xl font-bold text-blue-600">{curriculos.length}</p>
-          </div>
-
-          <div className="rounded-lg bg-green-50 p-4">
-            <p className="text-sm text-gray-600">Cargos Únicos</p>
-            <p className="text-3xl font-bold text-green-600">
-              {new Set(curriculos.map((c) => c.cargoDesejado)).size}
-            </p>
-          </div>
-
-          <div className="rounded-lg bg-purple-50 p-4">
-            <p className="text-sm text-gray-600">Habilidades Totais</p>
-            <p className="text-3xl font-bold text-purple-600">
-              {curriculos.reduce((acc, c) => acc + c.habilidades.length, 0)}
-            </p>
-          </div>
-
-          <div className="rounded-lg bg-orange-50 p-4">
-            <p className="text-sm text-gray-600">Experiências Registradas</p>
-            <p className="text-3xl font-bold text-orange-600">
-              {curriculos.reduce((acc, c) => acc + c.experiencias.length, 0)}
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

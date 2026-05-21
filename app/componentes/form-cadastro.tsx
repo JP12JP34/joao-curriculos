@@ -15,14 +15,9 @@ import {
   FiBriefcase,
 } from "react-icons/fi";
 import { salvarCurriculo } from "@/app/lib/curricuros-store";
-import { useState } from "react";
 
 const validationSchema = yup.object({
   nome: yup.string().required("Nome é obrigatório").min(3, "Mínimo 3 caracteres"),
-  cargoDesejado: yup
-    .string()
-    .required("Cargo desejado é obrigatório")
-    .min(3, "Mínimo 3 caracteres"),
   email: yup
     .string()
     .email("Email inválido")
@@ -64,15 +59,6 @@ const validationSchema = yup.object({
     )
     .min(1, "Adicione pelo menos uma formação")
     .required("Formações são obrigatórias"),
-  habilidades: yup
-    .array()
-    .of(
-      yup.object({
-        habilidade: yup.string().required("Habilidade é obrigatória"),
-      })
-    )
-    .min(1, "Adicione pelo menos uma habilidade")
-    .required("Habilidades são obrigatórias"),
 });
 
 type FormData = yup.InferType<typeof validationSchema>;
@@ -86,21 +72,18 @@ export function FormCadastro({
     register,
     control,
     handleSubmit,
-    watch,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<FormData>({
     resolver: yupResolver(validationSchema) as Resolver<FormData>,
     defaultValues: {
       nome: "",
-      cargoDesejado: "",
       email: "",
       telefone: "",
       cpf: "",
       resumoProfissional: "",
       experiencias: [{ empresa: "", cargo: "", dataInicio: "", dataFim: "", descricao: "" }],
       formacoes: [{ instituicao: "", curso: "", nivel: "", anoFormacao: "" }],
-      habilidades: [{ habilidade: "" }],
     },
   });
 
@@ -122,29 +105,7 @@ export function FormCadastro({
     name: "formacoes",
   });
 
-  const {
-    fields: habilidadesFields,
-    append: appendHabilidade,
-    remove: removeHabilidade,
-  } = useFieldArray({
-    control,
-    name: "habilidades",
-  });
-
-  const [fotoPerfil, setFotoPerfil] = useState<string>("/avatars/default.svg");
-
-  const handleFotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // Fake upload - just create a data URL
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        setFotoPerfil(event.target?.result as string);
-        toast.success("Foto enviada com sucesso!");
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+  const fotoPerfil = "/avatars/default.svg";
 
   const formatTelefone = (value: string) => {
     return value
@@ -179,13 +140,11 @@ export function FormCadastro({
       const formacoesValidas = data.formacoes?.filter(
         (form) => form.instituicao || form.curso || form.nivel
       ) ?? [];
-      const habilidadesValidas =
-        data.habilidades
-          ?.map((hab) => hab.habilidade?.trim() ?? "")
-          .filter((hab): hab is string => Boolean(hab)) ?? [];
+      const habilidadesValidas: string[] = [];
 
       const curriculo = salvarCurriculo({
         ...data,
+        cargoDesejado: "",
         experiencias: experienciasValidas,
         formacoes: formacoesValidas,
         habilidades: habilidadesValidas,
@@ -194,7 +153,6 @@ export function FormCadastro({
 
       toast.success(`Currículo de ${data.nome} salvo com sucesso!`);
       reset();
-      setFotoPerfil("/avatars/default.svg");
       onSucesso?.();
     } catch (error) {
       toast.error("Erro ao salvar currículo. Tente novamente.");
@@ -205,47 +163,24 @@ export function FormCadastro({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
       {/* Seção de Foto e Dados Pessoais */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-900">
+      <div className="rounded-lg border border-blue-300 bg-white p-6 shadow-md">
+        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-blue-900">
           <FiFileText className="text-blue-600" />
           Dados Pessoais
         </h2>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {/* Foto de Perfil */}
-          <div className="md:col-span-1">
-            <div className="flex flex-col items-center gap-4">
-              <img
-                src={fotoPerfil}
-                alt="Perfil"
-                className="h-32 w-32 rounded-full border-4 border-blue-100 object-cover"
-              />
-              <label className="cursor-pointer">
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFotoUpload}
-                  className="hidden"
-                />
-                <span className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-                  <FiPlus />
-                  Enviar foto
-                </span>
-              </label>
-            </div>
-          </div>
-
+        <div className="space-y-4">
           {/* Campos principais */}
-          <div className="md:col-span-2 space-y-4">
+          <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-blue-900">
                 Nome Completo *
               </label>
               <input
                 {...register("nome")}
                 type="text"
                 placeholder="João Silva"
-                className="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                className="mt-1 w-full rounded-lg border border-blue-300 px-4 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
               />
               {errors.nome && (
                 <p className="mt-1 text-sm text-red-600">{errors.nome.message}</p>
@@ -254,33 +189,16 @@ export function FormCadastro({
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-gray-700">
-                  Cargo Desejado *
-                </label>
-                <input
-                  {...register("cargoDesejado")}
-                  type="text"
-                  placeholder="Desenvolvedor"
-                  className="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
-                />
-                {errors.cargoDesejado && (
-                  <p className="mt-1 text-sm text-red-600">
-                    {errors.cargoDesejado.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-blue-900">
                   Email *
                 </label>
                 <div className="relative mt-1">
-                  <FiMail className="absolute left-3 top-3 text-gray-400" />
+                  <FiMail className="absolute left-3 top-3 text-blue-400" />
                   <input
                     {...register("email")}
                     type="email"
                     placeholder="joao@email.com"
-                    className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-lg border border-blue-300 py-2 pl-10 pr-4 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
                   />
                 </div>
                 {errors.email && (
@@ -291,11 +209,11 @@ export function FormCadastro({
 
             <div className="grid gap-4 md:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-blue-900">
                   Telefone *
                 </label>
                 <div className="relative mt-1">
-                  <FiPhone className="absolute left-3 top-3 text-gray-400" />
+                  <FiPhone className="absolute left-3 top-3 text-blue-400" />
                   <input
                     {...register("telefone")}
                     type="text"
@@ -304,7 +222,7 @@ export function FormCadastro({
                     onChange={(e) => {
                       e.target.value = formatTelefone(e.target.value);
                     }}
-                    className="w-full rounded-lg border border-gray-300 py-2 pl-10 pr-4 focus:border-blue-500 focus:outline-none"
+                    className="w-full rounded-lg border border-blue-300 py-2 pl-10 pr-4 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
                   />
                 </div>
                 {errors.telefone && (
@@ -315,7 +233,7 @@ export function FormCadastro({
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700">
+                <label className="block text-sm font-medium text-blue-900">
                   CPF *
                 </label>
                 <input
@@ -326,7 +244,7 @@ export function FormCadastro({
                   onChange={(e) => {
                     e.target.value = formatCPF(e.target.value);
                   }}
-                  className="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-blue-300 px-4 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
                 />
                 {errors.cpf && (
                   <p className="mt-1 text-sm text-red-600">{errors.cpf.message}</p>
@@ -337,14 +255,14 @@ export function FormCadastro({
         </div>
 
         <div className="mt-6">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-blue-900">
             Resumo Profissional *
           </label>
           <textarea
             {...register("resumoProfissional")}
             rows={4}
             placeholder="Descreva sua experiência profissional, competências e objetivos de carreira..."
-            className="mt-2 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-blue-300 px-4 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
           />
           {errors.resumoProfissional && (
             <p className="mt-1 text-sm text-red-600">
@@ -355,8 +273,8 @@ export function FormCadastro({
       </div>
 
       {/* Experiências Profissionais */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-900">
+      <div className="rounded-lg border border-blue-300 bg-white p-6 shadow-md">
+        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-blue-900">
           <FiBriefcase className="text-green-600" />
           Experiências Profissionais
         </h2>
@@ -365,10 +283,10 @@ export function FormCadastro({
           {experienciasFields.map((field, index) => (
             <div
               key={field.id}
-              className="rounded-lg border border-gray-200 bg-gray-50 p-4"
+              className="rounded-lg border border-blue-200 bg-blue-50 p-4"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-semibold text-gray-700">
+                <h3 className="font-semibold text-blue-900">
                   Experiência {index + 1}
                 </h3>
                 {experienciasFields.length > 1 && (
@@ -384,14 +302,14 @@ export function FormCadastro({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-blue-900">
                     Empresa
                   </label>
                   <input
                     {...register(`experiencias.${index}.empresa`)}
                     type="text"
                     placeholder="Nome da empresa"
-                    className="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-blue-300 px-4 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
                   />
                   {errors.experiencias?.[index]?.empresa && (
                     <p className="mt-1 text-sm text-red-600">
@@ -478,8 +396,8 @@ export function FormCadastro({
       </div>
 
       {/* Formações Acadêmicas */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-gray-900">
+      <div className="rounded-lg border border-blue-300 bg-white p-6 shadow-md">
+        <h2 className="mb-6 flex items-center gap-2 text-2xl font-bold text-blue-900">
           <FiAward className="text-purple-600" />
           Formações Acadêmicas
         </h2>
@@ -488,10 +406,10 @@ export function FormCadastro({
           {formacoesFields.map((field, index) => (
             <div
               key={field.id}
-              className="rounded-lg border border-gray-200 bg-gray-50 p-4"
+              className="rounded-lg border border-blue-200 bg-blue-50 p-4"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-semibold text-gray-700">
+                <h3 className="font-semibold text-blue-900">
                   Formação {index + 1}
                 </h3>
                 {formacoesFields.length > 1 && (
@@ -507,14 +425,14 @@ export function FormCadastro({
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-blue-900">
                     Instituição
                   </label>
                   <input
                     {...register(`formacoes.${index}.instituicao`)}
                     type="text"
                     placeholder="Nome da universidade"
-                    className="mt-1 w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-blue-300 px-4 py-2 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400/50 bg-blue-50"
                   />
                   {errors.formacoes?.[index]?.instituicao && (
                     <p className="mt-1 text-sm text-red-600">
@@ -598,41 +516,6 @@ export function FormCadastro({
           className="mt-4 inline-flex items-center gap-2 rounded-lg border border-purple-300 bg-purple-50 px-4 py-2 text-sm font-medium text-purple-700 hover:bg-purple-100"
         >
           <FiPlus /> Adicionar Formação
-        </button>
-      </div>
-
-      {/* Habilidades */}
-      <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="mb-6 text-2xl font-bold text-gray-900">Habilidades</h2>
-
-        <div className="space-y-3">
-          {habilidadesFields.map((field, index) => (
-            <div key={field.id} className="flex gap-2">
-              <input
-                {...register(`habilidades.${index}.habilidade`)}
-                type="text"
-                placeholder="Ex: JavaScript, React, Node.js"
-                className="flex-1 rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
-              />
-              {habilidadesFields.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => removeHabilidade(index)}
-                  className="text-red-600 hover:text-red-700"
-                >
-                  <FiTrash2 size={20} />
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => appendHabilidade({ habilidade: "" })}
-          className="mt-4 inline-flex items-center gap-2 rounded-lg border border-orange-300 bg-orange-50 px-4 py-2 text-sm font-medium text-orange-700 hover:bg-orange-100"
-        >
-          <FiPlus /> Adicionar Habilidade
         </button>
       </div>
 

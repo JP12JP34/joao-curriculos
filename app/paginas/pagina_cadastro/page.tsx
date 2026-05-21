@@ -15,7 +15,7 @@ export default function CadastroPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-blue-50 via-white to-blue-50">
       <Toaster position="top-right" richColors />
       <Header />
 
@@ -24,12 +24,12 @@ export default function CadastroPage() {
           {/* Seção de Cadastro */}
           <div className="mb-16">
             <div className="mb-8">
-              <h1 className="text-4xl font-bold text-gray-900">
+              <h1 className="text-4xl font-bold text-blue-900">
                 Cadastro de Currículo
               </h1>
-              <p className="mt-2 text-gray-600">
-                Preencha o formulário abaixo para cadastrar seu currículo na Firma
-                Osório e fazer parte do nosso sistema de candidatos.
+              <p className="mt-4 text-blue-700 text-lg">
+                Preencha o formulário abaixo para cadastrar seu currículo na João
+                Curriculos e fazer parte do nosso sistema de candidatos.
               </p>
             </div>
 
@@ -37,16 +37,16 @@ export default function CadastroPage() {
           </div>
 
           {/* Divider */}
-          <div className="my-16 border-t border-gray-300"></div>
+          <div className="my-16 border-t-2 border-blue-300"></div>
 
           {/* Seção de Busca e Listagem */}
           <div>
             <div className="mb-8">
-              <h1 className="text-4xl font-bold text-gray-900">
+              <h1 className="text-4xl font-bold text-blue-900">
                 Currículos Cadastrados
               </h1>
-              <p className="mt-2 text-gray-600">
-                Visualize todos os currículos cadastrados no sistema da Firma Osório.
+              <p className="mt-4 text-blue-700 text-lg">
+                Visualize todos os currículos cadastrados no sistema da João Curriculos.
               </p>
             </div>
 

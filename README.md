@@ -1,70 +1,81 @@
+# João Currículos - Painel Administrativo de Recrutamento
+
 ## Sobre o Projeto
 
- É um painel administrativo desenvolvido para uma firma gerenciar todo o processo de recrutamento e contratação de novos funcionários de forma centralizada e eficiente. Este é um sistema **administrativo** que permite aos gestores de RH e recrutadores organizar, visualizar e gerenciar currículos de candidatos.
+O **João Currículos** é uma plataforma administrativa desenvolvida para auxiliar empresas no gerenciamento completo de processos seletivos e recrutamento de novos colaboradores. O sistema centraliza todas as informações relacionadas aos candidatos, oferecendo mais organização, praticidade e eficiência para equipes de RH e recrutadores.
+
+A aplicação foi criada com foco em uma experiência moderna, intuitiva e responsiva, permitindo o acompanhamento de currículos e candidatos em um único ambiente administrativo.
+
+---
 
 ## Objetivo
 
-Este painel oferece uma solução integrada para:
-- **Receber e organizar currículos** de candidatos interessados em posições na empresa
-- **Gerenciar candidatos** em um único dashboard centralizado
-- **Facilitar a comunicação** com candidatos através de formulários de contato
-- **Organizar informações de forma estruturada** para melhor tomada de decisão no processo seletivo
+O sistema tem como principal objetivo facilitar e otimizar o processo de contratação através de ferramentas que permitem:
+
+- Receber currículos de candidatos de forma organizada
+- Centralizar o gerenciamento de candidatos em um único painel
+- Melhorar a comunicação entre empresa e candidatos
+- Estruturar informações para facilitar a tomada de decisão no recrutamento
+- Tornar o processo seletivo mais ágil e eficiente
+
+---
 
 ## Funcionalidades Principais
 
-- **Cadastro de Candidatos**: Formulário de cadastro para coleta de dados de candidatos
-- **Listagem de Currículos**: Visualização centralizada de todos os currículos recebidos
-- **Formulário de Contato**: Sistema de comunicação com candidatos
-- **Portal Informativos**: Páginas sobre a empresa com informações sobre vagas e processos seletivos
-- **Interface Responsiva**: Acessível em dispositivos móveis e desktops
+### Cadastro de Candidatos
+Formulário completo para coleta de informações dos candidatos, permitindo o envio e armazenamento de currículos.
+
+### Gerenciamento de Currículos
+Dashboard administrativo para visualização e organização de todos os currículos recebidos pela empresa.
+
+### Formulário de Contato
+Sistema integrado de comunicação para facilitar o contato entre recrutadores e candidatos.
+
+### Portal Informativo
+Área com informações sobre a empresa, oportunidades disponíveis e detalhes sobre os processos seletivos.
+
+### Interface Responsiva
+Layout adaptado para dispositivos móveis, tablets e desktops, garantindo acessibilidade em diferentes telas.
+
+---
 
 ## Tecnologias Utilizadas
 
-- **Next.js**: Framework React para aplicação web moderna
-- **TypeScript**: Tipagem estática para maior segurança
-- **React**: Biblioteca para construção de UI
-- **Tailwind CSS**: Framework de estilização utilitária
-- **PostCSS**: Processamento avançado de CSS
-- **Sonner**: Notificações e feedback visual
+O projeto foi desenvolvido utilizando as seguintes tecnologias:
 
-## Estrutura do Projeto (Explicada pelo chatgpt)
+- **Next.js** — Framework React para aplicações web modernas
+- **React** — Biblioteca para construção de interfaces dinâmicas
+- **TypeScript** — Tipagem estática para maior segurança e organização do código
+- **Tailwind CSS** — Framework utilitário para estilização rápida e responsiva
+- **PostCSS** — Ferramenta para processamento avançado de CSS
+- **Sonner** — Biblioteca para notificações e feedback visual
 
-```
-app/
-├── componentes/          # Componentes reutilizáveis da aplicação
-│   ├── header.tsx       # Cabeçalho do site
-│   ├── footer.tsx       # Rodapé
-│   ├── menu_nav.tsx     # Navegação principal
-│   ├── form-cadastro.tsx # Formulário de cadastro de candidatos
-│   └── lista-curriculos.tsx # Listagem de currículos
-├── paginas/             # Páginas da aplicação
-│   ├── pagina_inicio/   # Página inicial com seções principais
-│   ├── pagina_cadastro/ # Página de cadastro de candidatos
-│   ├── pagina_contato/  # Página de contato
-│   └── pagina_sobre/    # Página sobre a empresa
-├── lib/                 # Utilitários e lógica compartilhada
-└── providers/           # Provedores de contexto (Sonner notifications)
-```
+---
 
-### Pré-requisitos
-- Node.js (v16 ou superior)
-- npm ou yarn
+## Instalação do Projeto
 
-### Como faz a Instalação
+### 1. Clone o repositório
 
-1. Clone o repositório
 ```bash
 git clone <url-do-repositorio>
 ```
 
-2. Instale as dependências
+### 2. Instale as dependências
+
 ```bash
 npm install
 ```
 
-3. Execute o servidor de desenvolvimento
+### 3. Inicie o servidor de desenvolvimento
+
 ```bash
 npm run dev
 ```
 
-4. Acesse a aplicação em `http://localhost:3000`
+### 4. Acesse a aplicação
+
+Abra no navegador:
+
+```bash
+http://localhost:3000
+```

@@ -63,9 +63,5 @@ export function buscarCurriculos(termo: string): Curriculo[] {
   if (!termo.trim()) return curriculos;
 
   const termoLower = termo.toLowerCase();
-  return curriculos.filter(
-    (c) =>
-      c.nome.toLowerCase().includes(termoLower) ||
-      c.cargoDesejado.toLowerCase().includes(termoLower)
-  );
+  return curriculos.filter((c) => c.nome.toLowerCase().includes(termoLower));
 }
